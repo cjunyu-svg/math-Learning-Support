@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="臺灣國小數學學習扶助的教學策略、診斷線索與課堂應用。">
+<title>臺灣國小數學學習扶助｜教學策略與應用</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f7f7ee;
+  --white:#fffefa;
+  --ink:#193731;
+  --sub:#48615b;
+  --line:#d7ded1;
+  --deep:#123c33;
+  --accent:#dceaa9;
+  --light:#eff4df;
+  --warm:#f2e4ce;
+  --radius:17px;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; font-size:16px; line-height:1.6; }
+button,input,select { font:inherit; }
+button,a,input,select { -webkit-tap-highlight-color:transparent; }
+button { cursor:pointer; }
+a { color:#24634e; text-underline-offset:.2em; }
+a:hover { color:#173e32; }
+:focus-visible { outline:3px solid #a35a14; outline-offset:3px; }
+.skip { position:fixed; top:8px; left:8px; transform:translateY(-150%); z-index:5; background:var(--white); padding:8px 15px; }
+.skip:focus { transform:none; }
+.wrap { width:min(1200px,calc(100% - 80px)); margin-inline:auto; }
+.top { border-bottom:1px solid var(--line); }
+.top .wrap { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.brand { display:flex; align-items:center; gap:10px; font-size:.98rem; font-weight:800; color:var(--ink); text-decoration:none; }
+.logo { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:var(--deep); color:#e4efb4; font-size:22px; }
+.topnav { display:flex; gap:20px; align-items:center; }
+.topnav a { font-size:.9rem; font-weight:700; text-decoration:none; color:var(--sub); }
+.hero { margin-top:28px; border-radius:25px; position:relative; display:grid; grid-template-columns:1.38fr .82fr; align-items:center; gap:30px; padding:45px 52px; overflow:hidden; color:#fffef4; background:var(--deep); isolation:isolate; }
+.hero:after { content:""; position:absolute; z-index:-1; inset:0; opacity:.21; background:radial-gradient(ellipse at 95% 0%,#7ba998,transparent 68%); }
+.kicker { margin:0 0 10px; color:#d9e99a; font-size:.86rem; font-weight:800; letter-spacing:.12em; }
+h1,h2,h3,p { margin-top:0; }
+h1 { font-size:clamp(2rem,4.2vw,3.75rem); letter-spacing:-.04em; line-height:1.19; margin-bottom:14px; }
+.hero p:not(.kicker) { color:#e5ede0; max-width:34em; margin-bottom:24px; }
+.hero-cta { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:var(--deep); padding:9px 16px; border-radius:9px; font-weight:800; text-decoration:none; }
+.hero-cta:hover { background:#edf5c4; color:var(--deep); }
+.figure { margin:0; align-self:stretch; padding:12px 8px; display:flex; justify-content:center; align-items:center; }
+.math-board { width:min(100%,340px); padding:19px 20px 15px; color:var(--ink); border-radius:16px; background:#f2f4e5; box-shadow:10px 12px 0 #092c25; transform:rotate(2deg); }
+.math-board strong { display:block; font-size:.8rem; letter-spacing:.04em; margin-bottom:8px; }
+.fraction-row { display:flex; align-items:center; gap:9px; margin:8px 0; }
+.frac { flex:0 0 2.2em; font-weight:800; font-variant-numeric:tabular-nums; }
+.bar { flex:1; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:3px; }
+.bar i { height:20px; background:#dce5d7; border:1px solid #a8bdac; border-radius:4px; }
+.bar i.on { background:#81a98f; border-color:#668e74; }
+.number-line { display:flex; justify-content:space-between; position:relative; padding-top:12px; margin-left:calc(2.2em + 9px); color:#36574c; font-size:.70rem; font-weight:700; }
+.number-line:before { content:""; position:absolute; top:3px; height:1px; background:#6c897a; width:100%; }
+.number-line span { position:relative; }
+.number-line span:before { content:""; position:absolute; top:-12px; left:50%; height:7px; border-left:1px solid #6c897a; }
+.number-line span:nth-child(2):before { border-left:3px solid #315c49; }
+.sheet { display:grid; grid-template-columns:210px minmax(0,1fr); gap:30px; margin-top:33px; align-items:start; }
+.sidebar { position:sticky; top:18px; }
+.sidebar h2 { margin:0 0 8px; font-size:.76rem; color:var(--sub); letter-spacing:.11em; }
+.tabs { display:grid; gap:5px; }
+.tab { text-align:left; padding:9px 11px; width:100%; font-size:.92rem; color:var(--ink); border:1px solid transparent; background:transparent; border-radius:9px; font-weight:700; }
+.tab:hover { background:#eef0e7; }
+.tab[aria-selected="true"] { background:#e6edd5; border-color:#d6e1bf; }
+.counter { display:inline-block; margin-left:5px; border-radius:20px; min-width:1.6em; padding:0 4px; text-align:center; background:var(--deep); color:#fff; font-size:.73rem; }
+.sidebar-note { border-top:1px solid var(--line); margin-top:20px; padding:14px 3px 0; font-size:.84rem; color:var(--sub); }
+.panel { min-width:0; }
+.panel-head { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:16px; }
+.panel-head h2 { font-size:clamp(1.55rem,2.7vw,2.2rem); margin-bottom:3px; line-height:1.22; letter-spacing:-.025em; }
+.panel-head p { margin-bottom:0; color:var(--sub); font-size:.93rem; }
+.filters { border:1px solid var(--line); border-radius:var(--radius); background:var(--white); padding:16px; margin-bottom:12px; }
+.fields { display:grid; grid-template-columns:minmax(160px,1.35fr) minmax(112px,.65fr) minmax(145px,.85fr); gap:10px; }
+.field { display:grid; gap:4px; min-width:0; color:var(--sub); font-size:.8rem; font-weight:750; }
+.field input,.field select { width:100%; height:42px; border:1px solid #a9baac; border-radius:8px; background:#fff; color:var(--ink); padding:0 8px; font-size:.95rem; font-weight:400; }
+.field input::placeholder { color:#5c6f68; opacity:1; }
+.chips { margin-top:13px; display:flex; gap:6px; flex-wrap:wrap; }
+.chip { padding:4px 11px; border:1px solid #bac9b8; border-radius:100px; background:#fff; color:var(--ink); font-size:.82rem; }
+.chip[aria-pressed="true"] { border-color:var(--deep); background:var(--deep); color:#fff; }
+.chip:hover:not([aria-pressed="true"]) { background:var(--light); }
+.results { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:5px 0 8px; font-size:.86rem; color:var(--sub); }
+.results p { margin:0; }
+.plain { border:0; background:transparent; text-decoration:underline; text-underline-offset:.19em; color:var(--ink); padding:3px 0; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.card,.content-block,.source-card,.empty { border:1px solid var(--line); border-radius:var(--radius); background:var(--white); padding:17px; }
+.card { display:flex; flex-direction:column; min-width:0; }
+.card-top,.card-actions,.source-top { display:flex; gap:8px; justify-content:space-between; align-items:center; }
+.category,.source-tag { display:inline-flex; align-items:center; border-radius:6px; background:var(--light); padding:2px 7px; color:#35533e; font-weight:750; font-size:.75rem; }
+.category[data-topic="整數與運算"],.category[data-topic="文字題"] { background:#f4ead6; color:#684a28; }
+.category[data-topic="分數與小數"] { background:#e1edf0; color:#28545e; }
+.category[data-topic="量與幾何"] { background:#ece6f1; color:#5a3e6b; }
+.grade { color:var(--sub); font-size:.76rem; }
+.card h3 { font-size:1.16rem; line-height:1.36; margin:9px 0 5px; }
+.card p { font-size:.88rem; color:var(--sub); margin:0 0 9px; }
+.card p strong { color:var(--ink); }
+.card-actions { border-top:1px solid #e5e9df; padding-top:9px; margin-top:auto; }
+.action { background:#eaf0dd; border:1px solid #d7e2c8; color:var(--ink); padding:6px 10px; border-radius:8px; font-size:.88rem; font-weight:750; }
+.action:hover { background:#dce9c5; }
+.save { background:transparent; color:var(--ink); border:1px solid #c0cebf; padding:5px 9px; border-radius:8px; font-size:.83rem; }
+.save[aria-pressed="true"] { background:#e2ebcc; border-color:#8eaa73; }
+.empty { color:var(--sub); }
+.empty p { margin-bottom:7px; }
+.content-block { margin-bottom:14px; }
+.content-block h3,.source-card h3 { margin-bottom:5px; font-size:1.1rem; }
+.content-block p,.source-card p { margin-bottom:8px; }
+.content-block p:last-child,.source-card p:last-child { margin-bottom:0; }
+.process { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:0; list-style:none; margin:12px 0 0; }
+.process li { background:var(--light); border-radius:9px; padding:9px 10px; font-size:.85rem; }
+.process strong { display:block; }
+.table-scroll { overflow:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--white); }
+table { width:100%; border-collapse:collapse; text-align:left; font-size:.88rem; }
+th,td { padding:11px 13px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { background:#e9efde; }
+tr:last-child td { border-bottom:0; }
+td:first-child { min-width:120px; }
+td:last-child { min-width:135px; }
+.link-button { text-align:left; border:0; background:transparent; padding:0; color:#24634e; text-decoration:underline; text-underline-offset:.18em; }
+.cases { display:grid; gap:10px; }
+.case { background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:0 16px; }
+.case summary { cursor:pointer; padding:11px 0; font-weight:800; }
+.case[open] summary { border-bottom:1px solid var(--line); }
+.case-body { padding:12px 0 3px; }
+.case-body p,.case-body ol { margin-bottom:10px; }
+.case-body ol,.detail-steps { padding-left:1.5em; }
+.sources-list { display:grid; gap:9px; }
+.source-card { scroll-margin:15px; }
+.source-card:target { box-shadow:0 0 0 3px #94b273; }
+.source-top { justify-content:flex-start; flex-wrap:wrap; margin-bottom:5px; }
+.source-id { font-variant-numeric:tabular-nums; font-size:.79rem; color:var(--sub); font-weight:750; }
+.source-card a { overflow-wrap:anywhere; }
+.research-notes { padding-left:1.4em; margin:5px 0; }
+.research-notes li+li { margin-top:6px; }
+.footer { border-top:1px solid var(--line); margin-top:36px; padding:15px 0 24px; color:var(--sub); font-size:.81rem; }
+.dialog { padding:0; border:1px solid var(--line); border-radius:20px; color:var(--ink); background:var(--white); width:min(655px,calc(100% - 30px)); max-height:calc(100% - 30px); overflow:auto; box-shadow:0 14px 50px #122a2582; }
+.dialog::backdrop { background:#1028219b; }
+.dialog-head { padding:18px 21px 12px; background:#eaf0dd; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.dialog-head h2 { font-size:1.45rem; line-height:1.25; margin:5px 0 0; }
+.close { border:1px solid #9caf98; background:var(--white); color:var(--ink); border-radius:7px; font-weight:800; min-width:37px; min-height:36px; }
+.dialog-body { padding:15px 21px 20px; }
+.dialog-body h3 { font-size:.97rem; margin:10px 0 4px; }
+.dialog-body p,.dialog-body ol { margin:0 0 8px; }
+.dialog-body ul { margin:3px 0 12px; padding-left:1.45em; }
+.dialog-body .save { margin-top:5px; }
+.noscript { padding:12px; background:var(--warm); }
+@media(max-width:950px) {
+  .wrap { width:calc(100% - 44px); }
+  .hero { padding:34px 32px; }
+  .sheet { grid-template-columns:150px minmax(0,1fr); gap:18px; }
+}
+@media(max-width:700px) {
+  .wrap { width:calc(100% - 28px); }
+  .top .wrap { min-height:60px; }
+  .topnav { gap:10px; }
+  .topnav a { font-size:.76rem; }
+  .hero { grid-template-columns:1fr; gap:14px; padding:26px 19px; margin-top:13px; }
+  .hero p:not(.kicker) { margin-bottom:13px; }
+  .figure { justify-content:flex-start; padding:4px 4px 9px; }
+  .math-board { width:min(100% - 12px,280px); transform:none; padding:10px 14px 8px; box-shadow:6px 6px 0 #092c25; }
+  .bar i { height:14px; }
+  .sheet { display:block; margin-top:23px; }
+  .sidebar { position:static; margin-bottom:17px; }
+  .sidebar h2,.sidebar-note { display:none; }
+  .tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tab { border-color:var(--line); }
+  .fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fields .field:first-child { grid-column:1 / -1; }
+  .process { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .table-scroll table { min-width:610px; }
+}
+@media(max-width:470px) {
+  .topnav a:nth-child(2) { display:none; }
+  .grid { grid-template-columns:1fr; }
+  .panel-head { align-items:flex-start; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media print {
+  .top,.hero,.sidebar,.footer,.filters,.results,.card-actions,.dialog,.skip,#print-button { display:none!important; }
+  body,.card,.content-block,.source-card { background:#fff; color:#000; }
+  .wrap { width:100%; }
+  .sheet,.grid { display:block; margin-top:0; }
+  .card,.source-card,.case { break-inside:avoid; margin-bottom:7px; }
+  .table-scroll { overflow:visible; }
+  .table-scroll table { min-width:0; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="logo" aria-hidden="true">÷</span><span>國小數學學習扶助</span></a>
+    <nav class="topnav" aria-label="快速連結">
+      <a href="#cases" data-view="cases">課堂案例</a>
+      <a href="#research" data-view="research">研究與來源</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="kicker">臺灣國小｜教師備課</p>
+      <h1 id="title">數學學習扶助<br>教學策略與應用</h1>
+      <p>從學生的作答找出卡點，選擇可操作的教法，再用一道新題檢查學生能否獨立應用。</p>
+      <a class="hero-cta" href="#main" data-view="library">查找教學策略 <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="figure" aria-label="分數教學示意。同樣大的整體，二分之一和四分之二塗色一樣多，落在數線同一點。">
+      <div class="math-board" aria-hidden="true">
+        <strong>同樣大的整體</strong>
+        <div class="fraction-row"><span class="frac">1/2</span><span class="bar"><i class="on"></i><i></i></span></div>
+        <div class="fraction-row"><span class="frac">2/4</span><span class="bar"><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="number-line"><span>0</span><span>1/2＝2/4</span><span>1</span></div>
+      </div>
+    </figure>
+  </section>
+  <noscript><p class="noscript">請在瀏覽器啟用 JavaScript，即可使用篩選、案例與備課清單。</p></noscript>
+  <main class="sheet" id="main" tabindex="-1">
+    <aside class="sidebar">
+      <h2>備課工具</h2>
+      <div class="tabs" role="tablist" aria-label="備課工具" aria-orientation="vertical">
+        <button class="tab" id="tab-library" role="tab" aria-controls="library" aria-selected="true" type="button">教學策略</button>
+        <button class="tab" id="tab-matrix" role="tab" aria-controls="matrix" aria-selected="false" tabindex="-1" type="button">策略對照表</button>
+        <button class="tab" id="tab-cases" role="tab" aria-controls="cases" aria-selected="false" tabindex="-1" type="button">課堂案例</button>
+        <button class="tab" id="tab-research" role="tab" aria-controls="research" aria-selected="false" tabindex="-1" type="button">研究與來源</button>
+        <button class="tab" id="tab-saved" role="tab" aria-controls="saved" aria-selected="false" tabindex="-1" type="button">備課清單 <span class="counter" id="saved-count" aria-hidden="true">0</span></button>
+      </div>
+      <p class="sidebar-note">年級為備課參考。若先備能力仍有缺口，可依學生作答選用較早年級的策略。</p>
+    </aside>
+    <section id="library" class="panel" role="tabpanel" aria-labelledby="tab-library">
+      <header class="panel-head"><div><h2>教學策略</h2><p>可依數學主題、參考年級或學生的作答表現查找。</p></div></header>
+      <div class="filters">
+        <div class="fields">
+          <label class="field">搜尋策略<input id="search" type="search" placeholder="輸入借位、分母或數線" autocomplete="off"></label>
+          <label class="field">參考年級<select id="grade"><option value="">所有年級</option><option value="1">一年級</option><option value="2">二年級</option><option value="3">三年級</option><option value="4">四年級</option><option value="5">五年級</option><option value="6">六年級</option></select></label>
+          <label class="field">學生作答表現<select id="need"><option value="">所有作答表現</option></select></label>
+        </div>
+        <div class="chips" id="topics" role="group" aria-label="數學主題"></div>
+      </div>
+      <div class="results"><p id="result-count" role="status"></p><button class="plain" id="clear" type="button">清除篩選</button></div>
+      <div class="grid" id="cards"></div>
+    </section>
+    <section id="matrix" class="panel" role="tabpanel" aria-labelledby="tab-matrix" hidden>
+      <header class="panel-head"><div><h2>策略對照表</h2><p>由學生的錯答出發，連到診斷追問、教學方法與檢核。</p></div></header>
+      <div class="table-scroll" tabindex="0" aria-label="學習表現與教學策略對照表">
+        <table><thead><tr><th scope="col">學生可能怎麼答</th><th scope="col">先問什麼</th><th scope="col">可以怎麼教</th><th scope="col">怎麼驗收</th></tr></thead><tbody id="matrix-rows"></tbody></table>
+      </div>
+    </section>
+    <section id="cases" class="panel" role="tabpanel" aria-labelledby="tab-cases" hidden>
+      <header class="panel-head"><div><h2>課堂案例</h2><p>用短課段示範從診斷、引導練習到最後的獨立作答。</p></div></header>
+      <div class="cases" id="case-list"></div>
+    </section>
+    <section id="research" class="panel" role="tabpanel" aria-labelledby="tab-research" hidden>
+      <header class="panel-head"><div><h2>研究與來源</h2><p>各來源列出適用範圍，策略詳情可開啟對應出處。</p></div></header>
+      <article class="content-block" aria-labelledby="supplement-title">
+        <h3 id="supplement-title">教學策略搜尋補充</h3>
+        <p>以下依臺灣公開資料整理，課堂例子為備課建議，可依學生的作答與先備能力調整。</p>
+        <ul class="research-notes">
+          <li><strong>診斷錯誤與追查先備概念。</strong> 學生做錯退位減法時，可請他用積木表示數量，觀察位值換算、退位記錄或基本減法的哪個環節需要協助，再決定教學起點。<a href="https://etd.lib.nycu.edu.tw/cgi-bin/gs32/hugsweb.cgi?o=dnthucdr&amp;s=id%3D%22G022104850030%22.&amp;searchmode=basic" target="_blank" rel="noopener noreferrer">五年級學習扶助探究教學個案 ↗</a></li>
+          <li><strong>連結具體物、圖像與符號。</strong> 以同樣大的紙條呈現二分之一和四分之二，再畫圖、寫分數並標在數線上。研究中的 12 位五年級學生接受分數補救教學後，部分概念有進步，仍有學生在分數數線及運算上需要持續協助。<a href="https://journal.naer.edu.tw/uploadfiles/0vol013_05vol013_05.pdf" target="_blank" rel="noopener noreferrer">分數補救教學之歷程的研究 ↗</a></li>
+          <li><strong>用圖示表達文字題。</strong> 把已知量、未知量與數量關係畫成圖或線段，再請學生指圖說明算式。六年級研究比較兩種線段圖，成比例線段圖組的後測表現較好，延宕測驗差異未達顯著。<a href="https://epbulletin.epc.ntnu.edu.tw/BEP/upload/journal/prog/c44db8cf_20170823.pdf" target="_blank" rel="noopener noreferrer">兩種線段圖表徵解題策略研究 ↗</a></li>
+          <li><strong>分段提問與示範解題。</strong> 兩步驟問題先問第一步得到什麼量，再問它如何用在下一步。教師可先說明思考過程，接著讓學生補步驟，最後獨立解新題。<a href="https://pads.moe.edu.tw/download_file.php?file=3.%E5%9C%8B%E5%B0%8F-%E9%BB%83%E9%A6%A8%E7%B7%AF-%E5%85%AC%E5%9B%A0%E6%95%B8%E8%88%87%E5%85%AC%E5%80%8D%E6%95%B8.pdf&amp;old=upload" target="_blank" rel="noopener noreferrer">教育部數位教學方案示例 ↗</a></li>
+          <li><strong>探究與比較解法。</strong> 教因數與倍數時，讓學生操作積木找可以剛好分完的組數，再比較同時發生的時間，說明兩類問題各要找什麼。<a href="https://etd.lib.nycu.edu.tw/cgi-bin/gs32/hugsweb.cgi?o=dnthucdr&amp;s=id%3D%22G022104850030%22.&amp;searchmode=basic" target="_blank" rel="noopener noreferrer">五年級學習扶助探究教學個案 ↗</a></li>
+          <li><strong>差異化分組與數位輔助。</strong> 依測驗報告安排實物操作、圖像與紙本或因材網練習，並檢查學生離開提示後的獨立表現。五位六年級學生參與的因材網分數教學研究中，學習成效未達顯著差異，學生回饋認為圖片及影音提示有幫助。<a href="https://toaj.stpi.niar.org.tw/index/journal/volume/article/4b1141f98d46023e018d4b8e7c41007d" target="_blank" rel="noopener noreferrer">因材網融入學習扶助研究 ↗</a></li>
+        </ul>
+        <p>官方教材可從<a href="https://exam.k12ea.gov.tw/tbt_html/index.php?mod=download" target="_blank" rel="noopener noreferrer">學習扶助科技化評量檔案下載 ↗</a>查找。<a href="https://www.yaps.cyc.edu.tw/modules/tadnews/index.php?nsn=2804" target="_blank" rel="noopener noreferrer">《國小數學學習疑難與有效教學示例〈中年級篇〉》公布資訊 ↗</a>提供學習扶助資源平臺的教材查找路徑。</p>
+      </article>
+      <div id="research-notes"></div>
+      <div class="sources-list" id="sources-list"></div>
+    </section>
+    <section id="saved" class="panel" role="tabpanel" aria-labelledby="tab-saved" hidden>
+      <header class="panel-head"><div><h2>備課清單</h2><p id="saved-note">加入策略後，可在這裡展開詳細步驟並列印。</p></div><button class="action" id="print-button" type="button">列印清單</button></header>
+      <div class="grid" id="saved-cards"></div>
+      <div id="print-content" hidden></div>
+    </section>
+  </main>
+  <footer class="footer">2026 年 12 月 15 日整理｜國小數學學習扶助備課參考</footer>
+</div>
+<dialog id="detail" class="dialog" aria-labelledby="detail-title">
+  <div class="dialog-head"><div><div id="detail-topic"></div><h2 id="detail-title"></h2></div><button class="close" id="close-detail" type="button" aria-label="關閉策略詳情">×</button></div>
+  <div class="dialog-body" id="detail-body"></div>
+</dialog>
+<script>
+const topics = [
+  "通用教學",
+  "整數與運算",
+  "文字題",
+  "分數與小數",
+  "量與幾何",
+  "比與資料"
+];
+const needs = [
+  "看不出卡點",
+  "數量或單位概念混淆",
+  "算式意思或計算不穩",
+  "看得懂數字但列不出式",
+  "會跟著做但無法獨立",
+  "圖表或尺度讀錯"
+];
+const sources = [
+  {
+    "id": "o1",
+    "kind": "官方規範",
+    "byline": "教育部國教署｜111 年修正",
+    "title": "國民小學及國民中學學生學習扶助作業注意事項",
+    "note": "第二點第二款說明篩選、依報告規劃課程與策略、以成長測驗追蹤的流程。可據此安排校內扶助與追蹤。",
+    "url": "https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001664"
+  },
+  {
+    "id": "o2",
+    "kind": "官方教材・指定檔案",
+    "byline": "教育部彙編｜110 版",
+    "title": "國民小學數學學習領域基本學習內容（脈絡）",
+    "note": "逐項核對你提供的 456 頁 PDF。策略卡標註的是書內印刷頁碼，PDF 檢視器的頁次通常加 4。線上連結是同系列的 110 年 7 月修訂版，查代碼可用，頁次請依手上的脈絡檔。",
+    "linkLabel": "開啟同系列 110 年修訂版",
+    "url": "https://dinps.kl.edu.tw/docs/file/88/110%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%B0%8F%E5%AD%B8%E6%95%B8%E5%AD%B8%E7%A7%91%E5%9F%BA%E6%9C%AC%E5%AD%B8%E7%BF%92%E5%85%A7%E5%AE%B9%E4%BF%AE.pdf"
+  },
+  {
+    "id": "o3",
+    "kind": "官方教材入口",
+    "byline": "國教署｜PRIORI-tbt",
+    "title": "學習扶助科技化評量與數學教材",
+    "note": "可由計畫文件的「學習扶助-數學教材」查找教材。依個別測驗報告選擇待加強的能力與實例。",
+    "url": "https://exam.k12ea.gov.tw/tbt_html/index.php?mod=download"
+  },
+  {
+    "id": "o4",
+    "kind": "官方教學示例",
+    "byline": "教育部數位教學指引 3.0｜黃馨緯",
+    "title": "公因數與公倍數的差異化扶助教學",
+    "note": "示例使用 6 位高年級學生的科技化評量結果，搭配因材網、先備診斷與適性分組。可參考任務設計及回饋流程。",
+    "url": "https://pads.moe.edu.tw/download_file.php?file=3.%E5%9C%8B%E5%B0%8F-%E9%BB%83%E9%A6%A8%E7%B7%AF-%E5%85%AC%E5%9B%A0%E6%95%B8%E8%88%87%E5%85%AC%E5%80%8D%E6%95%B8.pdf&old=upload"
+  },
+  {
+    "id": "o5",
+    "kind": "官方資源公告",
+    "byline": "國教署委辦、臺師大規劃｜115 年 9 月",
+    "title": "國小數學學習疑難與有效教學示例〈中年級篇〉",
+    "note": "學校轉知的路徑為「學習扶助資源平臺 → 教學資源 → 教學教材連結 → 其他教材連結」。連結提供公布訊息及查找路徑。",
+    "linkLabel": "查看教材公布與查找路徑",
+    "url": "https://www.yaps.cyc.edu.tw/modules/tadnews/index.php?nsn=2804"
+  },
+  {
+    "id": "r1",
+    "kind": "期刊研究",
+    "byline": "楊德清、洪素敏｜2008",
+    "title": "分數補救教學之歷程的研究",
+    "note": "12 位五年級學生接受兩週補救。單位量、等分、分數比較及表徵轉換有進展，部分學生仍卡在分數數線或分數運算等概念。可把這些卡點分開查驗。",
+    "url": "https://journal.naer.edu.tw/uploadfiles/0vol013_05vol013_05.pdf"
+  },
+  {
+    "id": "r2",
+    "kind": "期刊研究",
+    "byline": "張祐瑄、蘇宜芬｜2023",
+    "title": "國小六年級數學低成就學生在文字題解題歷程的表現差異",
+    "note": "使用放聲思考和結構式晤談。閱讀亦落後的學生在題意轉譯至執行皆有困難。閱讀表現一般的數學低成就組，明顯困難主要在計畫與執行。研究比較解題歷程。",
+    "url": "https://toaj.stpi.niar.org.tw/index/journal/volume/article/4b1141f98824826e01883318431d0907"
+  },
+  {
+    "id": "r3",
+    "kind": "期刊研究",
+    "byline": "黃一泓、謝進泰｜2016",
+    "title": "兩種線段圖表徵解題策略在學習成效上的比較",
+    "note": "六年級基準量與比較量實驗，成比例線段圖組後測表現較好，延宕測驗兩組未達顯著差異。適合用來選擇表徵及設計後續複查。",
+    "url": "https://epbulletin.epc.ntnu.edu.tw/BEP/upload/journal/prog/c44db8cf_20170823.pdf"
+  },
+  {
+    "id": "r4",
+    "kind": "期刊研究",
+    "byline": "陳昱宏、鄭宇哲｜2023",
+    "title": "因材網互動式學習模式融入數學學習扶助教學之研究",
+    "note": "5 位六年級扶助學生、19 堂分數課。學習成效未達顯著差異，圖像與影音提示在學生回饋中較有幫助。可用重新作答追蹤個別學生離開提示後的表現。",
+    "url": "https://toaj.stpi.niar.org.tw/index/journal/volume/article/4b1141f98d46023e018d4b8e7c41007d"
+  },
+  {
+    "id": "r5",
+    "kind": "教學個案",
+    "byline": "陳和成｜2021｜國立清華大學",
+    "title": "二位六年級學習扶助學生面積概念之個案研究",
+    "note": "兩位學生接受共 12 次教學晤談。兩位都曾記錯平行四邊形面積公式，對覆蓋、面積保留與底高的理解各有差異。",
+    "url": "https://etd.lib.nycu.edu.tw/cgi-bin/gs32/hugsweb.cgi?o=dnthucdr&s=id%3D%22G021081985130%22.&searchmode=basic"
+  },
+  {
+    "id": "r6",
+    "kind": "論文・錯誤分析",
+    "byline": "楊淑華｜2014｜國立高雄師範大學",
+    "title": "國小三年級學童除法解題策略與錯誤類型之分析研究",
+    "note": "高雄某校 251 份有效樣本。可參照研究對分配、分裝、直式計算與餘數錯誤的分類，用於設計診斷追問。",
+    "url": "https://sso.nknu.edu.tw/Library/BeforeNCL/PublicView.aspx?p=G0M10031323"
+  },
+  {
+    "id": "t1",
+    "kind": "工作區試題",
+    "byline": "國教署｜114 年篩選測驗",
+    "title": "114 年一至六年級數學科篩選測驗",
+    "note": "使用工作區「國小篩選測驗歷屆試題／114年」題本作題型對照。例有一年級第 1 題位值組合、二年級第 2 題退位、三年級第 3 題平分與餘數、四年級第 2 題小數數線與第 13 題折線圖、五年級第 17 題異分母加法、六年級第 15 題依比例分配。頁內詳情的教學題與錯答示例為重新設計。"
+  }
+];
+const processSteps = [
+  [
+    "先看作答",
+    "選報告中的一個待加強概念，讓學生做一道短題並說明。"
+  ],
+  [
+    "回到先備",
+    "以實物、圖或較小數字試問，確認第一個出錯的環節。"
+  ],
+  [
+    "示範後撤掉提示",
+    "用一題邊做邊說，再讓學生補步驟，最後獨立完成。"
+  ],
+  [
+    "換題並延後再查",
+    "用同概念新題檢查，隔幾天再做，據作答決定下一節課。"
+  ]
+];
+const researchFindings = [
+  [
+    "制度層次依篩選報告規劃課程、用成長測驗追蹤。課堂可用短題、口述和操作定位卡點。",
+    [
+      "o1",
+      "o3"
+    ]
+  ],
+  [
+    "分數建議先說清楚整體與每一份，再讓學生在折紙、圖像、算式與數線之間轉換。小樣本研究出現概念進步，也留下數線與異分母運算卡點，這些能力宜分開檢核。",
+    [
+      "o2",
+      "r1"
+    ]
+  ],
+  [
+    "文字題可以先比較學生在自行閱讀、口頭複述與畫圖時的表現，再決定加強題意、數量關係或計算。六年級研究比較的是解題歷程，課堂仍應逐生確認。",
+    [
+      "r2"
+    ]
+  ],
+  [
+    "在基準量與比較量單元，成比例線段圖組後測表現較好，延宕測驗兩組差異未達顯著。搭配新情境複測有助於看出學生能否自行選擇表徵。",
+    [
+      "r3"
+    ]
+  ],
+  [
+    "測驗報告與平台可支援分組、練習及回饋。五位學生的分數研究未見顯著成效差異，數位示例提供的是課堂流程。可依學生離開提示後的獨立作答調整教學。",
+    [
+      "o4",
+      "r4"
+    ]
+  ],
+  [
+    "本頁以指定脈絡檔定學習目標、以工作區試題看題型，再參照臺灣實徵研究與官方示例設計教學。課例的時間、題目與檢核是備課建議。個案和小樣本發現的適用範圍見各來源。",
+    [
+      "o2",
+      "t1",
+      "o5"
+    ]
+  ]
+];
+const strategies = [
+  {
+    "id": "diagnose",
+    "topic": "通用教學",
+    "grades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "needs": [
+      "看不出卡點"
+    ],
+    "title": "用兩組短題找到先備缺口",
+    "summary": "先比較同一概念的不同表徵，再看學生會在哪一步停住。",
+    "sign": "同一類題有的會、有的不會，或只寫一個答案。",
+    "probe": "你能用積木、畫圖或說話把剛才的數量表示出來嗎？",
+    "anchor": "以測驗報告所列待加強概念查找相應章節，沿該節的先備概念向前找。",
+    "steps": [
+      "選一項待加強的能力，例如位值，安排同難度的實物題及數字題。",
+      "先讓學生自己做並說明。若能操作但無法寫數，接著檢查數字與位置的對應。",
+      "根據最早出現的錯誤選教學目標。教完以新題比較是否還需要提示。"
+    ],
+    "check": "用 4 個百、0 個十、6 個一擺數並寫數。再用 507 反向表示。兩題都要說明 0 的作用。",
+    "follow": "若只有一種表徵成功，就用那種表徵搭橋。若兩種方式都卡住，就縮小數字或回到上一個單位。",
+    "matrixCheck": "換一種表徵與新數字，能獨立說明。",
+    "refs": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "tags": "前測 診斷 晤談 報告 錯誤分析"
+  },
+  {
+    "id": "place",
+    "topic": "整數與運算",
+    "grades": [
+      1,
+      2,
+      3
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "算式意思或計算不穩"
+    ],
+    "title": "用十換一建立位值",
+    "summary": "讓學生用吸管或十進積木做交換，再把每一欄的量寫成數字。",
+    "sign": "把 3 個十和 4 個一寫成 7，或把 2 個百又 8 個一寫成 28。",
+    "probe": "3 捆各是多少根？十位空著時，數字要怎麼寫？",
+    "anchor": "NC-1-1-2（第 2–5 頁）、NC-2-1-2（第 13–15 頁）、NC-3-1-2（第 19–20 頁）。",
+    "steps": [
+      "用 10 根散吸管換 1 捆，再反向拆捆。用位值表同時記下交換前後。",
+      "擺 34，標出 3 個十與 4 個一。加入 6 個一，記錄 10 個一換成 1 個十。",
+      "二、三年級再處理 208 這類中間有空位的數，比較 208、280 與 28 的實物和讀法。"
+    ],
+    "check": "一年級把 4 捆又 7 根寫成 47，說明 4 代表 40。進階用 306 表示 3 個百、0 個十、6 個一。",
+    "follow": "仍把數字接錯時，讓學生自己放位值卡和 0，再做口述到書寫的雙向練習。",
+    "matrixCheck": "由教具寫數，再由新數字擺回去。",
+    "refs": [
+      "o2",
+      "t1"
+    ],
+    "tags": "十進位 十進制 0 佔位 唱數 交換"
+  },
+  {
+    "id": "regroup",
+    "topic": "整數與運算",
+    "grades": [
+      2,
+      3
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "算式意思或計算不穩"
+    ],
+    "title": "把退位動作對到直式",
+    "summary": "用拆十解釋直式上的改記，再以加法驗算。",
+    "sign": "算 52−28 時，個位直接用 8−2，或改了個位卻忘記減掉 1 個十。",
+    "probe": "先在位值表擺 52。要拿走 8 個一，可以從哪裡換？",
+    "anchor": "NC-1-1-2（第 2–5 頁）→ NC-2-2-1（第 43–46 頁）→ NC-2-3-1（第 47 頁）。",
+    "steps": [
+      "拿出 5 捆與 2 根，拆一捆換成 10 根，請學生說成 4 個十和 12 個一。",
+      "取走 2 捆與 8 根，讓學生逐步對照直式的十位與個位改記。",
+      "用 24＋28＝52 驗算，連回拿走的量和原來的量。做第二題時僅保留位值表。"
+    ],
+    "check": "63−27＝36。請學生在空白直式改記，說出 6 個十如何變成 5 個十和 13 個一，再驗算。",
+    "follow": "若交換正確但改記錯，並排操作圖與直式。兩者都穩定後再撤掉表格。",
+    "matrixCheck": "新題能獨立退位、算對並驗算。",
+    "refs": [
+      "o2",
+      "t1"
+    ],
+    "tags": "借位 退位 重組 減法 進位 直式"
+  },
+  {
+    "id": "add-structure",
+    "topic": "文字題",
+    "grades": [
+      1,
+      2,
+      3
+    ],
+    "needs": [
+      "算式意思或計算不穩",
+      "看得懂數字但列不出式"
+    ],
+    "title": "先辨認合成、變化或比較關係",
+    "summary": "用物件與條帶把已知量、差量與未知量放到對應位置。",
+    "sign": "看到「多」就做加法，或把兩人的數量相加以求差距。",
+    "probe": "這題要找比較多的那個量，還是兩個量相差多少？",
+    "anchor": "NC-1-2-1、NC-1-2-2（第 31–38 頁）。二年級可銜接 NC-2-3-1（第 47–51 頁）。",
+    "steps": [
+      "用一樣長的積木排出 9 顆與 6 顆，兩排左端對齊，圈出多出的 3 顆。",
+      "並讀『9 顆比 6 顆多幾顆』與『6 顆再多 3 顆是多少』，請學生各自指出未知位置。",
+      "一年級以差未知或結果未知為主。二年級再變化未知位置，用加減互逆驗算。"
+    ],
+    "check": "甲有 14 張貼紙、乙有 9 張，甲多幾張？學生應標出差量，寫 14−9＝5，答 5 張。",
+    "follow": "若能說明誰比較多卻列錯式，保留對齊的條帶，等學生能自己畫簡圖再收掉。",
+    "matrixCheck": "改一個未知位置，能先指圖再列式。",
+    "refs": [
+      "o2",
+      "r2",
+      "t1"
+    ],
+    "tags": "加法 減法 關鍵字 線段圖 比較型 添加型 文字理解"
+  },
+  {
+    "id": "arrays",
+    "topic": "整數與運算",
+    "grades": [
+      2,
+      3
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "算式意思或計算不穩"
+    ],
+    "title": "用等組與陣列解釋乘法",
+    "summary": "連結每組量、組數、連加與乘法算式，再討論交換律。",
+    "sign": "背得出九九乘法，說不出算式兩個數在題目中各指什麼。",
+    "probe": "一盒有幾顆？有幾盒？你連加了幾次？",
+    "anchor": "NC-2-6-1（第 56–57 頁），行列模型可銜接乘法交換律。",
+    "steps": [
+      "擺 4 盒、每盒 3 顆。先寫 3＋3＋3＋3，再說『3 的 4 倍』並寫 3×4。",
+      "把點排成陣列，圈出一組。改以另一方向分組，說明為何總數一樣。",
+      "比較 3＋4 與 3×4 各自描述的情境，讓學生自己造題說明。"
+    ],
+    "check": "有 5 盤、每盤 4 顆。請畫圖並寫出 4×5＝20，說明 4 是每盤顆數、5 是盤數。",
+    "follow": "能列式後仍算不熟，可練 2、5、10 倍與拆組推算，再安排短題複習。",
+    "matrixCheck": "用新陣列指認每組量、組數及總數。",
+    "refs": [
+      "o2",
+      "t1"
+    ],
+    "tags": "連加 九九乘法 交換律 行列 倍"
+  },
+  {
+    "id": "divide",
+    "topic": "整數與運算",
+    "grades": [
+      3,
+      4
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "算式意思或計算不穩",
+      "看得懂數字但列不出式"
+    ],
+    "title": "對照平分、分裝與餘數",
+    "summary": "同一個除法算式可描述不同情境，透過操作分清商的單位。",
+    "sign": "能寫 23÷5，卻說不清楚商是每人幾個還是可以裝幾包。",
+    "probe": "5 指人數還是每包個數？剩下的還夠再分一輪或裝一包嗎？",
+    "anchor": "NC-3-4-1、NC-3-4-2（第 70–74 頁）。",
+    "steps": [
+      "用 23 顆分給 5 人，每人 4 顆、餘 3 顆。再將同一批每 5 顆裝一袋，得 4 袋、餘 3 顆。",
+      "把兩個情境的 23、5、4、3 標上單位，對照 5×4＋3＝23，確認剩餘量小於除數。",
+      "改問 23 人每車最多 5 人，要幾輛車。討論剩下的 3 人也需座位。"
+    ],
+    "check": "給 29 顆、每袋 6 顆，說明可裝滿 4 袋、剩 5 顆。若每顆都要裝進袋子，共需 5 袋。",
+    "follow": "若只會平分，下一節保留總量及除數，交替做一題平分與一題分裝。",
+    "matrixCheck": "商、餘數有正確單位，能依情境處理剩餘。",
+    "refs": [
+      "o2",
+      "r6",
+      "t1"
+    ],
+    "tags": "等分除 包含除 除法 餘數 進一 去尾"
+  },
+  {
+    "id": "two-step",
+    "topic": "文字題",
+    "grades": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "needs": [
+      "看得懂數字但列不出式",
+      "會跟著做但無法獨立"
+    ],
+    "title": "用中間量拆開兩步驟題",
+    "summary": "讓學生替第一步答案命名，再說它如何變成第二步的已知量。",
+    "sign": "第一步算出來就作答，或把所有數字塞進同一個算式。",
+    "probe": "第一步得到的是什麼？它能直接回答最後一問嗎？",
+    "anchor": "NC-2-8-1 至 NC-2-8-3（第 88–90 頁）、NC-3-7-1 至 NC-3-7-3（第 91–93 頁）、NC-4-3-1（第 94 頁）。",
+    "steps": [
+      "重述題意，圈起最後問句。用框位寫下『先找的量』和『題目要的量』。",
+      "以 3 盤每盤 8 顆、送出 5 顆為例，先得原有 24 顆，再得到剩下 19 顆。",
+      "下一題僅保留兩個框，最後用空白紙。二、三年級先用兩個算式記錄。"
+    ],
+    "check": "每盒 7 本、4 盒，借出 6 本。學生應標明 28 本是原有量，答剩 22 本。",
+    "follow": "可複述但無法找第一步時，先單獨問原有總數，再把子問句提示逐次撤掉。",
+    "matrixCheck": "能說出中間量、最後量與兩步的關聯。",
+    "refs": [
+      "o2",
+      "r2",
+      "t1"
+    ],
+    "tags": "分段布題 兩步驟 二步驟 問題分解 文字題"
+  },
+  {
+    "id": "unit-fraction",
+    "topic": "分數與小數",
+    "grades": [
+      2,
+      3
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "圖表或尺度讀錯"
+    ],
+    "title": "先確認整體與等分，再命名分數",
+    "summary": "使用一樣大的紙條，比較等分、未等分及每份大小。",
+    "sign": "看見四塊就說一塊是 1/4，或因為 4 比 3 大而判定 1/4 比 1/3 大。",
+    "probe": "哪一張紙算作 1？分成的每一份一樣大嗎？",
+    "anchor": "NC-2-10-1（第 115–118 頁）→ NC-3-9-2（第 119–121 頁）。",
+    "steps": [
+      "用一樣大的紙條，並排展示 4 等分與切成不等大的 4 塊，請學生用重疊說明。",
+      "說清楚整體是 1 張、分成 4 等份、取 1 份是 1/4 張，再畫下來。",
+      "比較同大的紙條分成 3 份與 4 份時，每一份的大小。三年級再數幾個單位分數。"
+    ],
+    "check": "畫兩條相同長的紙條，各標出 1/3 與 1/6。學生應指出 1/3 較大，理由是同樣大的整體等分成較少份。",
+    "follow": "若學生依分母大小直接判斷，要求先畫完整的 1，再比較單位份。",
+    "matrixCheck": "能解釋等分及同一整體下單位份的大小。",
+    "refs": [
+      "o2",
+      "r1",
+      "t1"
+    ],
+    "tags": "分母 分子 平分 單位分數 折紙 迷思"
+  },
+  {
+    "id": "equal-fraction",
+    "topic": "分數與小數",
+    "grades": [
+      4,
+      5
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "圖表或尺度讀錯"
+    ],
+    "title": "用同一條數線對齊等值分數",
+    "summary": "先從等長分數條看長度，再確認分數在數線上的位置。",
+    "sign": "覺得 2/4 較大，或把 0 也算成分數數線上的第一格。",
+    "probe": "數線上的 0 到 1 有幾段？哪一點同時表示 1/2 和 2/4？",
+    "anchor": "NC-4-6-1（第 128–129 頁）、NC-4-8-2（第 130–132 頁），五年級銜接 NC-5-4-1（第 133 頁）。",
+    "steps": [
+      "用同長紙條折成二等份與四等份，並排塗 1 份與 2 份，讓學生對齊端點。",
+      "把兩條的端點投影到同一條 0–1 數線，標出 1/2＝2/4，說明每個刻度代表一個位置。",
+      "練習把一份再等分，從圖說明分母、分子同乘相同整數時，分數的值如何維持。"
+    ],
+    "check": "在 0–1 數線標出 3/6 與 2/4，解釋為何兩個標記都在中點。",
+    "follow": "若能對齊紙條但數線定位錯，先畫 0 與 1，再讓學生數區間並逐次撤掉分數條。",
+    "matrixCheck": "換一對等值分數，能在數線標同一點。",
+    "refs": [
+      "o2",
+      "r1"
+    ],
+    "tags": "約分 擴分 等分 數線 分母 比大小"
+  },
+  {
+    "id": "add-fraction",
+    "topic": "分數與小數",
+    "grades": [
+      4,
+      5
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "算式意思或計算不穩",
+      "會跟著做但無法獨立"
+    ],
+    "title": "用等值分數統一加減的單位",
+    "summary": "把不同大小的份換成同樣大小，讓通分有可指認的意義。",
+    "sign": "把 1/2＋1/3 寫成 2/5。",
+    "probe": "半張的『一份』和三分之一張的『一份』一樣大嗎？",
+    "anchor": "由 NC-4-6-2（第 128–129 頁）處理簡單異分母問題，再到 NC-5-4-2（第 133–135 頁）通分。",
+    "steps": [
+      "用同長紙條將 1/2、1/3 分別換成 3/6、2/6，讓學生說出每份都是 1/6。",
+      "明示 3 份加 2 份是 5 份，記成 5/6。再請學生用圖解釋 2/5 為何不合。",
+      "四年級先用一個分母是另一個倍數的題型。五年級在概念穩定後處理 2 與 3 等分母組合。"
+    ],
+    "check": "四年級可用 1/2＋1/4＝3/4。五年級用 3/4−1/6＝7/12，並指出共同的分數單位。",
+    "follow": "若通分算對但說不出同一單位，保留分數條，要求先說每一小份再寫算式。",
+    "matrixCheck": "正確換成同單位，並說出結果的每一份。",
+    "refs": [
+      "o2",
+      "r1",
+      "t1"
+    ],
+    "tags": "通分 異分母 分數加減 分母 分子"
+  },
+  {
+    "id": "decimal",
+    "topic": "分數與小數",
+    "grades": [
+      3,
+      4,
+      5
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "算式意思或計算不穩",
+      "圖表或尺度讀錯"
+    ],
+    "title": "用位值表與數線比較小數",
+    "summary": "由十分位、百分位的單位換算解釋比較與直式。",
+    "sign": "認為 0.48 大於 0.5，或算 2.3＋0.45 時把最右邊的數字對齊。",
+    "probe": "0.5 可以換成幾個 0.01？兩個小數各落在數線的哪個位置？",
+    "anchor": "NC-3-10-1（第 160–162 頁）、NC-4-7-1 與 NC-4-7-2（第 165–169 頁）、NC-4-8-1（第 169 頁）。",
+    "steps": [
+      "三年級用十分格確認 0.5 是 5 個 0.1。四年級把每一個 0.1 細分成 10 個 0.01。",
+      "用百格圖比較 50 格和 48 格，再到有 0.4、0.5 的數線上定位。",
+      "用位值表把 2.30 加 0.45，標示同位相加，連回直式的小數點對齊。"
+    ],
+    "check": "三年級在 0–1 的十分刻度標出 0.4 和 0.6。四年級比較 0.7 和 0.68，另算 1.2＋0.36＝1.56。",
+    "follow": "小數比較錯就退回單位換算。只有直式錯時，縮短成兩題同位相加並逐步移除位值表。",
+    "matrixCheck": "比較時說明位值，直式能把相同單位對齊。",
+    "refs": [
+      "o2",
+      "t1"
+    ],
+    "tags": "小數點 0.50 百格 百分位 十分位 小數數線"
+  },
+  {
+    "id": "length",
+    "topic": "量與幾何",
+    "grades": [
+      2,
+      3
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "圖表或尺度讀錯"
+    ],
+    "title": "用斷尺區分端點與長度",
+    "summary": "從一個單位長度開始鋪排，理解刻度值與區間長度。",
+    "sign": "從 2 公分刻度量到 8 公分，直接說物件長 8 公分。",
+    "probe": "每一格是多長？從開始到結束跨過幾個 1 公分？",
+    "anchor": "NC-2-11-2（第 203–207 頁）。三年級可銜接 NC-3-12-1（第 213 頁）。",
+    "steps": [
+      "先用 1 公分積木排出 6 公分，再與從 0 刻度開始的尺對照。",
+      "同一物件起點移到 2，讓學生數 6 個間隔，再用 8−2＝6 記錄。",
+      "逐次換起點，請學生預測相同物件的量測結果，並指出讀的是公分還是毫米。"
+    ],
+    "check": "物件起點在 3 公分，終點在 11 公分。請標出區間，答長 8 公分。",
+    "follow": "仍以終點作答時，先遮住刻度數字、沿著一格一格走，再加回讀數。",
+    "matrixCheck": "起點不為 0 也能說出差與單位。",
+    "refs": [
+      "o2",
+      "t1"
+    ],
+    "tags": "尺 刻度 長度 實測 毫米 公分"
+  },
+  {
+    "id": "area",
+    "topic": "量與幾何",
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "算式意思或計算不穩",
+      "圖表或尺度讀錯"
+    ],
+    "title": "從鋪面、剪拼回到面積公式",
+    "summary": "先看圖形覆蓋了幾個面積單位，再把底、高與公式相連。",
+    "sign": "把 4 公分×3 公分長方形的周長 14 公分說成面積，或選斜邊當高。",
+    "probe": "你要量的是邊界還是所覆蓋的平面？從選定的底到哪裡才是垂直距離？",
+    "anchor": "NC-3-14-1（第 253–255 頁）→ SC-4-3-2（第 258–259 頁）→ SC-5-2-1（第 264–267 頁）。",
+    "steps": [
+      "用 1 平方公分方格鋪滿圖形，檢查有沒有重疊或空白，請學生說明 4×3 的每個數。",
+      "把周長相同而面積不同的兩個長方形並排，讓學生分別沿邊走與數方格。",
+      "五年級可將平行四邊形剪拼成長方形，用直角標示底高。轉動圖形後再選底高。"
+    ],
+    "check": "三、四年級用 5×2 方格圖分別求面積 10 平方公分、周長 14 公分。五、六年級另用底 7、高 4 的斜放平行四邊形求面積 28 平方公分。",
+    "follow": "若把斜邊當高，用三角板驗證垂直，接著換平行四邊形的方向，要求重畫一條高。",
+    "matrixCheck": "能標對單位，並解釋所用的底與高。",
+    "refs": [
+      "o2",
+      "r5",
+      "t1"
+    ],
+    "tags": "周長 平方公分 底高 三角形 梯形 幾何"
+  },
+  {
+    "id": "time",
+    "topic": "量與幾何",
+    "grades": [
+      2,
+      3,
+      4
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "看得懂數字但列不出式",
+      "圖表或尺度讀錯"
+    ],
+    "title": "把時刻標成點、經過時間標成段",
+    "summary": "用鐘面或時間線把起點、終點及經過時間各自標出。",
+    "sign": "把『到達時刻』和『共花多久』混用，或算到 9 時 75 分就停。",
+    "probe": "題目問鐘面顯示幾時幾分，還是兩個時刻中間有多久？",
+    "anchor": "NC-2-13-1（第 306–308 頁）、NC-3-17-2（第 310 頁）、NC-4-13-2（第 313–316 頁）。",
+    "steps": [
+      "二年級先調鐘並報讀時刻。用一條線標開始與結束，圈出『幾時幾分』和『幾分鐘』。",
+      "三年級用不進退位的時間量練習。四年級用跨整點例，從 8:45 到 9:00 是 15 分，再到 9:10 是 10 分。",
+      "讓學生獨立決定從哪裡跳到整點，並用倒推檢查是否回到起點。"
+    ],
+    "check": "二年級從鐘面讀出 8:30。四年級問 9:50 到 10:25 經過多久，應說 10 分＋25 分＝35 分。",
+    "follow": "若把時刻寫成時間量，給兩個答案格式讓學生口述含義，再用不同事件試題確認。",
+    "matrixCheck": "能說出問的是時刻或時間量，並標出對應點或線段。",
+    "refs": [
+      "o2"
+    ],
+    "tags": "鐘面 時間換算 跨整點 時分 時間線"
+  },
+  {
+    "id": "factors",
+    "topic": "整數與運算",
+    "grades": [
+      5,
+      6
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "算式意思或計算不穩",
+      "看得懂數字但列不出式"
+    ],
+    "title": "用分組與同步事件區分因數、倍數",
+    "summary": "先列得剛好的份數或反覆出現的時刻，再比較共同項。",
+    "sign": "把最大公因數和最小公倍數交換使用，或只記短除法取哪些數。",
+    "probe": "題目是把兩批東西分光，還是等兩件事下一次同時發生？",
+    "anchor": "NC-5-3-1、NC-5-3-2（第 401–405 頁）。",
+    "steps": [
+      "用 12 和 18 個積木，各自排出可整分的每組數量，圈出共同的 1、2、3、6。",
+      "用兩條時刻列表示每 4 分與每 6 分出現一次，從 0 以後找第一個相同時刻 12 分。",
+      "並列兩種任務，再將列表對到算式。會解釋共同項後才用短除法縮短計算。"
+    ],
+    "check": "20 顆與 30 顆分別裝袋，每袋顆數相同且剛好裝完，每袋最多 10 顆。每 5 分與每 8 分響一次的兩鈴，下次同響在 40 分後。",
+    "follow": "若會算卻選錯，提供兩題同樣數字的分組與同步題，先說要找哪一種共同量。",
+    "matrixCheck": "在兩種情境都能選對方法並說明共同項。",
+    "refs": [
+      "o2",
+      "o4",
+      "t1"
+    ],
+    "tags": "最大公因數 最小公倍數 短除法 整除 同步"
+  },
+  {
+    "id": "ratio",
+    "topic": "比與資料",
+    "grades": [
+      5,
+      6
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "看得懂數字但列不出式",
+      "圖表或尺度讀錯"
+    ],
+    "title": "用等份與線段圖辨認基準量",
+    "summary": "在圖上標示全體、部分、每份與對照關係，再決定算式。",
+    "sign": "把女生占全班的比例寫成女生比男生，或忽略全班共有幾份。",
+    "probe": "誰算作全體或 1 倍？如果男、女生各是 2 份和 3 份，全班有幾份？",
+    "anchor": "NC-5-10-1（第 417–419 頁）、NC-6-6-1（第 420–422 頁）、NC-6-8-1（第 429–430 頁）。",
+    "steps": [
+      "五年級從全班 30 人、12 位戴眼鏡出發，畫全體和部分，寫 12/30＝40%。",
+      "六年級用等長格畫男女 2:3，標出總量 5 份。給全班 35 人，求 1 份 7 人、女生 21 人。",
+      "再比較『女生是男生的幾倍』與『女生占全班多少』，讓學生指著圖說分母為何不同。"
+    ],
+    "check": "甲乙人數比 3:2，共 35 人。甲有 21 人、占 60%。請說明全體為 5 份及一份為 7 人。",
+    "follow": "若把 2 或 3 當全體，保留同尺度的格數並要求先標總括號，下一題再撤掉格線。",
+    "matrixCheck": "指出基準量並用新數字求出正確比例。",
+    "refs": [
+      "o2",
+      "r3",
+      "t1"
+    ],
+    "tags": "比值 比例 百分率 折扣 比較量 基準量"
+  },
+  {
+    "id": "data",
+    "topic": "比與資料",
+    "grades": [
+      4,
+      5,
+      6
+    ],
+    "needs": [
+      "數量或單位概念混淆",
+      "圖表或尺度讀錯"
+    ],
+    "title": "先讀尺度再解讀圖表變化",
+    "summary": "用手指沿軸或格線報讀，把點值、差值和趨勢分開。",
+    "sign": "把每一格當 1，或把最高點當成增加最多的那段。",
+    "probe": "縱軸每一格增加多少？題目問哪個點最高，還是哪兩點相差最多？",
+    "anchor": "DC-4-1-1、DC-4-1-2（第 442–445 頁）。六年級可銜接 DC-6-1-1（第 448 頁）。",
+    "steps": [
+      "先說橫軸分類或時序、縱軸單位與每格差，再逐點報讀。",
+      "並排『哪天最多』與『哪段增加最多』，在圖上圈出最高點與兩端點。",
+      "把資料轉成短表，核對答案。六年級另用圓形圖辨識全體與各部分。"
+    ],
+    "check": "給四天數值 10、30、40、35，縱軸每格 5。最高是第 3 天。增加最多是第 1 到第 2 天，增加 20。",
+    "follow": "若尺度讀錯，暫用標滿刻度的圖，下一題遮掉部分標值請學生補上再解題。",
+    "matrixCheck": "換尺度後，仍能區分點值與兩點間的變化。",
+    "refs": [
+      "o2",
+      "t1"
+    ],
+    "tags": "統計圖表 長條圖 折線圖 圓形圖 刻度 差值"
+  },
+  {
+    "id": "practice",
+    "topic": "通用教學",
+    "grades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "needs": [
+      "看不出卡點",
+      "會跟著做但無法獨立"
+    ],
+    "title": "逐步撤掉提示，追蹤獨立作答",
+    "summary": "以示範、補步驟與短題檢核安排分組及下一節重教。",
+    "sign": "跟著影片或老師能做，換題或隔幾天就不會。",
+    "probe": "如果我只留下題目，你第一步會怎麼做？",
+    "anchor": "以所教的基本學習內容代碼設定一次只檢核一個概念，並保留先備題。",
+    "steps": [
+      "先做一道無提示診斷題。依表現暫分為需要操作、需要圖像或可獨立三種任務。",
+      "教師邊示範邊說理由。第二題讓學生補一個關鍵步驟。可用紙本，也可用數位素材提供提示。",
+      "安排同結構新題與幾天後再測，逐題記下獨立完成、提示後完成或需要重教，依據表現調整分組。"
+    ],
+    "check": "完成教學後換數字、換問法各出一題，請學生不看示範完成並解釋。隔幾天再給一題。",
+    "follow": "答案對但理由含糊時，再用同概念反例查證。需要提示時，記下提示種類供下次備課。",
+    "matrixCheck": "兩道新題獨立完成，延後再查保留情形。",
+    "refs": [
+      "o1",
+      "o3",
+      "o4",
+      "r4"
+    ],
+    "tags": "差異化教學 因材網 鷹架 形成性評量 出口題 提取練習 撤除提示"
+  }
+];
+const cases = [
+  {
+    "title": "一年級｜從吸管換出十位｜20 分鐘",
+    "goal": "學生能把幾個十和幾個一寫成二位數，也能由數字回到實物。",
+    "materials": "吸管、橡皮筋、十位與個位表。",
+    "flow": [
+      "3 分鐘診斷。擺 2 捆又 6 根讓學生自己數，再請他寫數並解釋兩個數字。",
+      "6 分鐘示範。演示 10 根換 1 捆，請學生對照位值表。用 30 與 3 讓學生說出差別。",
+      "7 分鐘引導。每人先擺 34，再補 6 根，說明為何變成 40。教師逐次撤掉欄位提示。",
+      "4 分鐘獨立作答。改用口述給題，教師記下能獨立、提示後成功及需要再教的表現。"
+    ],
+    "challenge": "4 捆又 7 根是多少根？如果加 3 根，會變成幾捆幾根？",
+    "answer": "47 根，再加 3 根是 5 捆、0 根，即 50 根。若學生寫 5 或 05，請他用空著的個位對照 50。",
+    "strategies": [
+      "place",
+      "diagnose"
+    ]
+  },
+  {
+    "title": "二年級｜從交換理解退位｜25 分鐘",
+    "goal": "學生能把拆一個十的過程對到二位數減法直式。",
+    "materials": "十進積木或束裝吸管、位值表、小白板。",
+    "flow": [
+      "4 分鐘診斷。請學生試算 52−28，再問個位的 2 如何拿走 8。",
+      "8 分鐘示範。把 5 個十和 2 個一換成 4 個十和 12 個一，操作時在直式同步改記。",
+      "8 分鐘引導。學生做 64−39，先用教具，第二輪只畫位值表，請同伴說理由。",
+      "5 分鐘檢核。收起教具，由學生改記、計算並用加法驗算。"
+    ],
+    "challenge": "71−46 是多少？寫出直式，說明拆了一個十之後兩個位值各有多少。",
+    "answer": "25。71 改記為 6 個十和 11 個一。驗算 25＋46＝71。若能算對但解釋不清，下次先從位值表請他把交換畫出來。",
+    "strategies": [
+      "regroup",
+      "place",
+      "practice"
+    ]
+  },
+  {
+    "title": "三年級｜同一算式的兩種除法情境｜25 分鐘",
+    "goal": "學生能從動手分配區分平分與分裝，說明商和餘數。",
+    "materials": "26 個兩色棋子、5 個杯子、算式卡。",
+    "flow": [
+      "5 分鐘診斷。給 23 顆、5 人平分，觀察學生是否把剩下的 3 顆也塞進某個人的杯子。",
+      "7 分鐘比較。用同一批棋子做每袋 5 顆的分裝，比較『每人 4 顆』與『共 4 袋』的意義。",
+      "8 分鐘引導。用 26 顆、每 4 顆裝一袋，寫 26＝4×6＋2，討論下次還差幾顆才能裝一袋。",
+      "5 分鐘檢核。改變情境與單位，要求學生獨立寫算式並寫完整的答句。"
+    ],
+    "challenge": "有 31 顆糖。平分給 6 人，每人幾顆、剩幾顆？如果每袋裝 6 顆，可裝滿幾袋、剩幾顆？",
+    "answer": "每人 5 顆、剩 1 顆。可裝滿 5 袋、剩 1 顆。兩題算式相同，商的單位依情境為每人顆數或袋數。",
+    "strategies": [
+      "divide",
+      "two-step"
+    ]
+  },
+  {
+    "title": "四年級｜等值分數在數線的同一點｜25 分鐘",
+    "goal": "學生能用紙條與數線說明等值分數，並以簡單異分母加法遷移。",
+    "materials": "等長紙條、色筆、0–1 空白數線。",
+    "flow": [
+      "4 分鐘診斷。讓學生比較 1/2 與 2/4，要求說理由。",
+      "7 分鐘示範。同長紙條各折成二等份與四等份，對齊兩端，標出兩種分數。",
+      "9 分鐘引導。轉到同一條 0–1 數線，請學生指出同一點，再用 1/2＝2/4 解釋 1/2＋1/4。",
+      "5 分鐘獨立題。讓學生畫出不同的等值分數，並說明離 0 的距離。"
+    ],
+    "challenge": "把 2/3 和 4/6 標在同一條 0–1 數線上。它們在哪裡？",
+    "answer": "同一個點。把 0 到 1 分成 6 個等長區間，兩者都從 0 往右跨 4 段。若學生只會同乘數字，請他回到數線解釋為何位置相同。",
+    "strategies": [
+      "unit-fraction",
+      "equal-fraction",
+      "add-fraction"
+    ]
+  },
+  {
+    "title": "五年級｜先決定要找因數或倍數｜35 分鐘",
+    "goal": "學生能從分裝與同步情境決定使用最大公因數或最小公倍數。",
+    "materials": "積木、列表紙、計時軸。",
+    "flow": [
+      "5 分鐘診斷。給 12 和 18，請學生各列兩個因數和兩個正倍數。",
+      "10 分鐘雙例。用兩堆積木討論每袋同量剛好分完，再用兩條時間軸找同一時刻。",
+      "12 分鐘分組。概念尚待建立者操作並列表，能自行說理由者比較列表與短除法。兩組都用同一套語詞解釋。",
+      "8 分鐘檢核。獨立解兩個情境，並在下一次上課回看能否自行選擇解法。"
+    ],
+    "challenge": "用 8 和 12 設計兩題。兩類物品分別裝袋，每袋一樣多且都裝完，每袋最多幾個？兩個鈴每 8、12 分鐘響一次，下次同響在幾分鐘後？",
+    "answer": "每袋最多 4 個。下一次同響是 24 分鐘後。學生要能指認 4 同時整除 8 與 12，而 24 同時是 8 與 12 的倍數。",
+    "strategies": [
+      "factors",
+      "practice"
+    ]
+  },
+  {
+    "title": "六年級｜從線段圖決定全體與部分｜30 分鐘",
+    "goal": "學生能在比的題型中指出誰是全體，再求部分。",
+    "materials": "方格紙、可移動的等長紙條、兩題短題。",
+    "flow": [
+      "5 分鐘診斷。讓學生說出 2:3 的兩個數各代表誰，以及全體是幾份。",
+      "8 分鐘示範。並排兩段等長單位共 5 份，標出全體，示範全體 40 人時一份 8 人。",
+      "10 分鐘引導。換成其他數字，討論『乙占全體』與『乙是甲的幾倍』對應的基準量。",
+      "7 分鐘檢核。留空白紙由學生自畫，之後再換成配方或預算情境延後複查。"
+    ],
+    "challenge": "兩種果汁的量之比為 3:2，共 250 毫升。第一種有多少毫升？第二種占總量的百分之幾？",
+    "answer": "一份 50 毫升，第一種有 150 毫升，第二種占總量 2/5＝40%。若學生用 2/3，請他在圖上指認 3 份及 5 份各代表什麼。",
+    "strategies": [
+      "ratio",
+      "add-structure",
+      "practice"
+    ]
+  }
+];
+
+const get = (id) => document.getElementById(id);
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[char]);
+const storageKey = 'tw-elementary-math-support-prep-v1';
+const gradeNames = ['','一','二','三','四','五','六'];
+const gradeText = (grades) => {
+  if (grades.length === 6) return '一至六年級';
+  if (grades.length === 1) return gradeNames[grades[0]] + '年級';
+  return gradeNames[grades[0]] + '至' + gradeNames[grades.at(-1)] + '年級';
+};
+const strategyMap = new Map(strategies.map((item) => [item.id, item]));
+const sourceMap = new Map(sources.map((item) => [item.id, item]));
+const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+const dialog = get('detail');
+const searchField = get('search');
+const gradeField = get('grade');
+const needField = get('need');
+let activeTopic = '';
+let activeStrategy = '';
+let dialogTrigger = null;
+let canStore = true;
+let savedIds = new Set();
+
+try {
+  const previous = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  if (Array.isArray(previous)) savedIds = new Set(previous.filter((id) => strategyMap.has(id)));
+} catch {
+  canStore = false;
+}
+
+function setView(view, updateHash = false) {
+  if (!tabButtons.some((button) => button.getAttribute('aria-controls') === view)) return;
+  for (const button of tabButtons) {
+    const panel = button.getAttribute('aria-controls');
+    const selected = panel === view;
+    button.setAttribute('aria-selected', String(selected));
+    button.tabIndex = selected ? 0 : -1;
+    get(panel).hidden = !selected;
+  }
+  if (updateHash) {
+    try { history.replaceState(null, '', '#' + view); } catch {}
+  }
+}
+function fromHash() {
+  const hash = location.hash.slice(1);
+  if (hash.startsWith('source-') && get(hash)) {
+    setView('research');
+    requestAnimationFrame(() => get(hash).scrollIntoView({block:'start'}));
+    return;
+  }
+  setView(hash || 'library');
+}
+function selectButton(item) {
+  const saved = savedIds.has(item.id);
+  return '<button class="save" type="button" data-save="' + item.id + '" aria-label="' +
+    (saved ? '移除' : '加入備課清單') + '「' + escapeHtml(item.title) + '」" aria-pressed="' + saved +
+    '">' + (saved ? '已加入 ✓' : '加入備課清單') + '</button>';
+}
+function chip(topic) {
+  return '<span class="category" data-topic="' + escapeHtml(topic) + '">' + escapeHtml(topic) + '</span>';
+}
+function card(item) {
+  return '<article class="card"><div class="card-top">' + chip(item.topic) + '<span class="grade">' +
+    gradeText(item.grades) + '</span></div><h3>' + escapeHtml(item.title) + '</h3><p>' +
+    escapeHtml(item.summary) + '</p><p><strong>作答線索</strong>　' + escapeHtml(item.sign) +
+    '</p><div class="card-actions"><button class="action" type="button" data-open="' + item.id + '">看教學步驟</button>' +
+    selectButton(item) + '</div></article>';
+}
+function paintTopicButtons() {
+  for (const button of get('topics').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.topicFilter === activeTopic));
+  }
+}
+function normalizeSearch(text) {
+  return String(text).normalize('NFKC').toLowerCase();
+}
+function renderStrategies() {
+  const words = normalizeSearch(searchField.value).trim().split(/[\s,，]+/).filter(Boolean);
+  const year = Number(gradeField.value);
+  const need = needField.value;
+  const visible = strategies.filter((item) => {
+    const inScope = (!activeTopic || item.topic === activeTopic) && (!year || item.grades.includes(year)) &&
+      (!need || item.needs.includes(need));
+    return inScope && words.every((word) => item.searchIndex.includes(word));
+  });
+  get('result-count').textContent = '顯示 ' + visible.length + '／' + strategies.length + ' 項策略';
+  get('cards').innerHTML = visible.length ? visible.map(card).join('') :
+    '<div class="empty"><p>找不到符合條件的策略。</p><button type="button" class="plain" data-clear>清除篩選</button></div>';
+  get('clear').disabled = !activeTopic && !year && !need && !searchField.value;
+}
+function clearFilters() {
+  activeTopic = '';
+  searchField.value = '';
+  gradeField.value = '';
+  needField.value = '';
+  paintTopicButtons();
+  renderStrategies();
+  searchField.focus();
+}
+function itemList(items) {
+  return '<ol class="detail-steps">' + items.map((item) => '<li>' + escapeHtml(item) + '</li>').join('') + '</ol>';
+}
+function refLinks(ids) {
+  return '<ul>' + ids.map((id) => '<li><a href="#source-' + id + '" data-source="' + id + '">' +
+    escapeHtml(sourceMap.get(id).title) + '</a></li>').join('') + '</ul>';
+}
+function strategyDetails(item, printable = false) {
+  const refs = printable
+    ? '<p>' + escapeHtml(item.refs.map((id) => sourceMap.get(id).title).join('、')) + '</p>'
+    : refLinks(item.refs);
+  return '<h3>作答線索與診斷問句</h3><p>' + escapeHtml(item.sign) + ' ' + escapeHtml(item.probe) +
+    '</p><h3>110 版基本學習內容對照</h3><p>' + escapeHtml(item.anchor) +
+    '</p><h3>教學步驟</h3>' + itemList(item.steps) +
+    '<h3>獨立檢核</h3><p>' + escapeHtml(item.check) + '</p><h3>下一步</h3><p>' +
+    escapeHtml(item.follow) + '</p><h3>參考依據</h3>' + refs;
+}
+function renderSaved() {
+  const selected = strategies.filter((item) => savedIds.has(item.id));
+  get('saved-count').textContent = selected.length;
+  get('tab-saved').setAttribute('aria-label','備課清單，' + selected.length + ' 項');
+  get('print-button').disabled = selected.length === 0;
+  get('saved-cards').innerHTML = selected.length ? selected.map(card).join('') :
+    '<div class="empty"><p>目前還沒有加入任何策略。</p><button class="plain" data-goto="library" type="button">到教學策略挑選</button></div>';
+  get('print-content').innerHTML = selected.map((item) => '<article class="content-block printable-item"><h3>' +
+    escapeHtml(item.title) + '｜' + gradeText(item.grades) + '</h3>' + strategyDetails(item,true) + '</article>').join('');
+  get('saved-note').textContent = canStore
+    ? '清單保存在這個瀏覽器中，可列印完整教學步驟。'
+    : '目前可在本頁整理及列印。瀏覽器的本機儲存無法使用，重新整理後清單會清空。';
+}
+function toggleSave(id) {
+  if (!strategyMap.has(id)) return;
+  if (savedIds.has(id)) savedIds.delete(id);
+  else savedIds.add(id);
+  if (canStore) {
+    try { localStorage.setItem(storageKey, JSON.stringify([...savedIds])); }
+    catch { canStore = false; }
+  }
+  for (const button of document.querySelectorAll('#cards [data-save], #detail-body [data-save]')) {
+    if (button.dataset.save !== id) continue;
+    const selected = savedIds.has(id);
+    button.setAttribute('aria-pressed', String(selected));
+    button.setAttribute('aria-label', (selected ? '移除' : '加入備課清單') + '「' + strategyMap.get(id).title + '」');
+    button.textContent = selected ? '已加入 ✓' : '加入備課清單';
+  }
+  const restoreFocus = document.activeElement?.closest('#saved-cards');
+  renderSaved();
+  if (restoreFocus) {
+    const next = get('saved-cards').querySelector('[data-save], [data-goto]');
+    if (next) next.focus();
+  }
+}
+function openDetail(id, trigger) {
+  const item = strategyMap.get(id);
+  if (!item) return;
+  activeStrategy = id;
+  dialogTrigger = trigger;
+  get('detail-title').textContent = item.title;
+  get('detail-topic').innerHTML = chip(item.topic) + ' <span class="grade">' + gradeText(item.grades) + '</span>';
+  get('detail-body').innerHTML = strategyDetails(item) + selectButton(item);
+  dialog.showModal();
+  get('close-detail').focus();
+}
+function renderMatrix() {
+  get('matrix-rows').innerHTML = strategies.map((item) =>
+    '<tr><td>' + escapeHtml(item.sign) + '</td><td>' + escapeHtml(item.probe) +
+    '</td><td><button class="link-button" type="button" data-open="' + item.id + '">' +
+    escapeHtml(item.title) + '</button></td><td>' + escapeHtml(item.matrixCheck) + '</td></tr>'
+  ).join('');
+}
+function renderCases() {
+  get('case-list').innerHTML = cases.map((item, index) =>
+    '<details class="case"' + (index === 0 ? ' open' : '') + '><summary>' + escapeHtml(item.title) + '</summary>' +
+    '<div class="case-body"><p><strong>目標</strong>　' + escapeHtml(item.goal) + '</p>' +
+    '<p><strong>材料</strong>　' + escapeHtml(item.materials) + '</p>' + itemList(item.flow) +
+    '<div class="content-block"><p><strong>交給學生的獨立題</strong>　' + escapeHtml(item.challenge) + '</p>' +
+    '<details class="answer"><summary>顯示參考答案與教學判斷</summary><p>' + escapeHtml(item.answer) +
+    '</p></details></div><p><strong>搭配策略</strong>　' + item.strategies.map((id) =>
+      '<button class="link-button" type="button" data-open="' + id + '">' + escapeHtml(strategyMap.get(id).title) + '</button>'
+    ).join('、') + '</p></div></details>'
+  ).join('');
+}
+function renderResearch() {
+  get('research-notes').innerHTML =
+    '<article class="content-block"><h3>從診斷到下一節課</h3><ol class="process">' +
+    processSteps.map(([label, note]) => '<li><strong>' + escapeHtml(label) + '</strong>' + escapeHtml(note) + '</li>').join('') +
+    '</ol></article><article class="content-block"><h3>研究匯總</h3><ul class="research-notes">' +
+    researchFindings.map(([note, ids]) => '<li>' + escapeHtml(note) + ' ' + ids.map((id) =>
+      '<a href="#source-' + id + '" data-source="' + id + '" aria-label="' +
+      escapeHtml(sourceMap.get(id).title) + '">' + id.toUpperCase() + '</a>'
+    ).join('、') + '</li>').join('') + '</ul></article>';
+  get('sources-list').innerHTML = sources.map((source) =>
+    '<article class="source-card" id="source-' + source.id + '" tabindex="-1"><div class="source-top">' +
+    '<span class="source-tag">' + escapeHtml(source.kind) + '</span><span class="source-id">' +
+    source.id.toUpperCase() + ' · ' + escapeHtml(source.byline) + '</span></div><h3>' + escapeHtml(source.title) +
+    '</h3><p>' + escapeHtml(source.note) + '</p>' + (source.url
+      ? '<p><a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' +
+        escapeHtml(source.linkLabel || '開啟來源') + ' ↗</a></p>'
+      : '') + '</article>'
+  ).join('');
+}
+
+for (const item of strategies) {
+  item.searchIndex = normalizeSearch([item.title,item.topic,item.summary,item.sign,item.probe,item.anchor,item.steps.join(' '),
+    item.check,item.needs.join(' '),item.tags].join(' '));
+}
+get('topics').innerHTML = [['','所有主題'], ...topics.map((topic) => [topic,topic])].map(([value,label]) =>
+  '<button type="button" class="chip" data-topic-filter="' + escapeHtml(value) +
+  '" aria-pressed="' + String(!value) + '">' + escapeHtml(label) + '</button>').join('');
+for (const need of needs) needField.add(new Option(need, need));
+for (const field of [searchField,gradeField,needField]) {
+  field.addEventListener(field === searchField ? 'input' : 'change', renderStrategies);
+}
+get('clear').addEventListener('click', clearFilters);
+get('close-detail').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener('close', () => {
+  if (activeStrategy && dialogTrigger?.isConnected) dialogTrigger.focus();
+  activeStrategy = '';
+  dialogTrigger = null;
+});
+get('print-button').addEventListener('click', () => window.print());
+for (const eventName of ['beforeprint','afterprint']) {
+  window.addEventListener(eventName, () => {
+    const printing = eventName === 'beforeprint' && !get('saved').hidden && savedIds.size > 0;
+    get('saved-cards').hidden = printing;
+    get('print-content').hidden = !printing;
+  });
+}
+document.addEventListener('click', (event) => {
+  const control = event.target.closest('button, a');
+  if (!control) return;
+  if (control.matches('[role="tab"]')) {
+    setView(control.getAttribute('aria-controls'), true);
+  } else if (control.matches('[data-view]')) {
+    setView(control.dataset.view);
+  } else if (control.matches('[data-goto]')) {
+    setView(control.dataset.goto, true);
+    get('tab-' + control.dataset.goto).focus();
+  } else if (control.matches('[data-topic-filter]')) {
+    activeTopic = control.dataset.topicFilter;
+    paintTopicButtons();
+    renderStrategies();
+  } else if (control.matches('[data-open]')) {
+    openDetail(control.dataset.open, control);
+  } else if (control.matches('[data-save]')) {
+    toggleSave(control.dataset.save);
+  } else if (control.matches('[data-clear]')) {
+    clearFilters();
+  } else if (control.matches('[data-source]')) {
+    activeStrategy = '';
+    if (dialog.open) dialog.close();
+    setView('research');
+    const source = get('source-' + control.dataset.source);
+    requestAnimationFrame(() => source.focus({preventScroll:true}));
+  }
+});
+document.querySelector('[role="tablist"]').addEventListener('keydown', (event) => {
+  const index = tabButtons.indexOf(event.target);
+  if (index < 0) return;
+  const {key} = event;
+  let next;
+  if (key === 'Home') next = 0;
+  else if (key === 'End') next = tabButtons.length - 1;
+  else if (key === 'ArrowDown' || key === 'ArrowRight') next = (index + 1) % tabButtons.length;
+  else if (key === 'ArrowUp' || key === 'ArrowLeft') next = (index + tabButtons.length - 1) % tabButtons.length;
+  else return;
+  event.preventDefault();
+  tabButtons[next].click();
+  tabButtons[next].focus();
+});
+window.addEventListener('hashchange', fromHash);
+renderStrategies();
+renderMatrix();
+renderCases();
+renderResearch();
+renderSaved();
+fromHash();
+
+</script>
+</body>
+</html>
